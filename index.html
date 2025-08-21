@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura na Floresta Encantada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1D4221 0%, #2A6B31 100%);
+            color: white;
+            font-family: "Bai Jamjuree", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        #aventura-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #aventura-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            z-index: -1;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-size: 32px;
+        }
+        
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .cena {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .cena.ativa {
+            display: block;
+        }
+        
+        .historia {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .personagem {
+            font-style: italic;
+            color: #64A712;
+            font-weight: 500;
+            margin: 10px 0;
+        }
+        
+        .decisoes {
+            display: grid;
+            grid-gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .decisao {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .decisao:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .decisao-num {
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+        
+        .decisao-texto {
+            flex: 1;
+        }
+        
+        .inventario {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .inventario-titulo {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #64A712;
+        }
+        
+        .itens {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .item {
+            background: rgba(100, 167, 18, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        
+        .imagem-cena {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 60px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 480px) {
+            #aventura-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .historia {
+                font-size: 16px;
+            }
+            
+            .imagem-cena {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="aventura-container">
+        <h1>Aventura na Floresta Encantada</h1>
+        
+        <!-- Cena 0 - Introdução -->
+        <div class="cena ativa" id="cena-0">
+            <div class="imagem-cena">🌳✨</div>
+            <div class="historia">
+                <p>Você está na entrada de uma floresta encantada, onde dizem que um grande tesouro está escondido. O ar está carregado de magia e mistério. Você ouve o canto dos pássaros e o farfalhar das folhas, como se a própria floresta estivesse te observando.</p>
+                <p class="personagem">"Aventureiro, tome cuidado com suas escolhas, pois cada caminho tem suas consequências!"</p>
+                <p>Uma voz sussurra essas palavras ao vento. Você sente que esta jornada mudará sua vida para sempre.</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="proximaCena(1)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">Entrar na floresta pelo caminho bem iluminado</div>
+                </div>
+                <div class="decisao" onclick="proximaCena(2)">
+                    <div class="decisao-num">2</div>
+                    <div class="decisao-texto">Seguir pelo caminho escuro e misterioso</div>
+                </div>
+                <div class="decisao" onclick="proximaCena(3)">
+                    <div class="decisao-num">3</div>
+                    <div class="decisao-texto">Procurar por uma passagem secreta entre os arbustos</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cena 1 - Caminho Iluminado -->
+        <div class="cena" id="cena-1">
+            <div class="imagem-cena">🌞🦌</div>
+            <div class="historia">
+                <p>Você segue pelo caminho iluminado, onde a luz do sol filtrada pelas folhas cria padrões dourados no chão. Depois de alguns minutos de caminhada, você encontra um cervo majestoso com chifres que brilham como cristal.</p>
+                <p class="personagem">"Olá, viajante. Procura o tesouro da floresta? Para provar seu valor, você deve responder ao meu enigma."</p>
+                <p>O cervo inclina a cabeça e aguarda sua resposta.</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="adicionarItem('Pena de Cristal'); proximaCena(4)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">"O que é que quanto mais se tira, maior fica?" (Responder: "Um buraco")</div>
+                </div>
+                <div class="decisao" onclick="proximaCena(5)">
+                    <div class="decisao-num">2</div>
+                    <div class="decisao-texto">Ignorar o cervo e continuar pelo caminho</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cena 2 - Caminho Escuro -->
+        <div class="cena" id="cena-2">
+            <div class="imagem-cena">🌙🍄</div>
+            <div class="historia">
+                <p>Você se aventura pelo caminho escuro, onde cogumelos bioluminescentes iluminam seu caminho com uma luz suave azulada. O ar fica mais frio e você ouve sons estranhos ao seu redor.</p>
+                <p>De repente, você avista uma cabana antiga com uma luz bruxuleante na janela. Uma figura encapuzada está na porta e te chama com um gesto.</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="proximaCena(6)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">Aproximar-se da cabana para investigar</div>
+                </div>
+                <div class="decisao" onclick="proximaCena(7)">
+                    <div class="decisao-num">2</div>
+                    <div class="decisao-texto">Evitar a cabana e continuar pelo caminho escuro</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cena 3 - Passagem Secreta -->
+        <div class="cena" id="cena-3">
+            <div class="imagem-cena">🌿🔍</div>
+            <div class="historia">
+                <p>Você se afasta do caminho principal e começa a procurar entre os arbustos. Após alguns minutos, você encontra uma abertura escondida atrás de uma cortina de hera.</p>
+                <p>Ao passar pela abertura, você se depara com um pequeno claro onde uma fonte antiga jorra água cristalina. Ao lado da fonte, há uma placa de pedra com inscrições antigas.</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="adicionarItem('Amuleto Antigo'); proximaCena(8)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">Beber água da fonte e examinar a placa de perto</div>
+                </div>
+                <div class="decisao" onclick="proximaCena(9)">
+                    <div class="decisao-num">2</div>
+                    <div class="decisao-texto">Ignorar a fonte e continuar explorando a passagem secreta</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cena 4 - Resposta Correta ao Cervo -->
+        <div class="cena" id="cena-4">
+            <div class="imagem-cena">🦌✨</div>
+            <div class="historia">
+                <p>O cervo balança a cabeça approvingly.</p>
+                <p class="personagem">"Sábio viajante! Você provou sua inteligência. Tome esta pena de cristal - ela lhe será útil em sua jornada."</p>
+                <p>O cervo oferece uma pena que brilha com luz própria antes de desaparecer entre as árvores. Você continua seu caminho e chega a uma bifurcação.</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="proximaCena(10)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">Seguir pela esquerda, onde ouve o som de água corrente</div>
+                </div>
+                <div class="decisao" onclick="proximaCena(11)">
+                    <div class="decisao-num">2</div>
+                    <div class="decisao-texto">Seguir pela direita, onde vê uma luz dourada</div>
+                </div>
+            </div>
+            <div class="inventario">
+                <div class="inventario-titulo">Seu Inventário:</div>
+                <div class="itens" id="itens-inventario"></div>
+            </div>
+        </div>
+        
+        <!-- Cena 5 - Ignorar o Cervo -->
+        <div class="cena" id="cena-5">
+            <div class="imagem-cena">🚷🌳</div>
+            <div class="historia">
+                <p>Você decide ignorar o cervo e continua pelo caminho. No entanto, após alguns passos, você sente o chão ceder sob seus pés.</p>
+                <p>De repente, você cai em uma armadilha oculta! A queda não é grande, mas você está preso em um buraco profundo sem aparente saída. Levará horas até conseguir escalar e sair dali.</p>
+                <p class="personagem">"Às vezes, a cortesia é a melhor estratégia,"</p>
+                <p>você ouve a voz do cervo ecoando de cima, antes de ele desaparecer.</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="proximaCena(0)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">Voltar ao início e tentar um caminho diferente</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mais cenas seriam adicionadas aqui -->
+        
+        <!-- Cena Final - Tesouro -->
+        <div class="cena" id="cena-final">
+            <div class="imagem-cena">🏆🎉</div>
+            <div class="historia">
+                <p>Após muitas aventuras e desafios, você finalmente chega ao coração da floresta encantada. Lá, em um claro banhado por uma luz celestial, você encontra o tão procurado tesouro!</p>
+                <p>Mas o verdadeiro tesouro não era o baú dourado cheio de moedas e gemas cintilantes, mas sim a sabedoria e as experiências que você adquiriu durante sua jornada.</p>
+                <p class="personagem">"Parabéns, corajoso aventureiro! Você provou seu valor e conquistou não apenas riquezas, mas também o respeito desta floresta encantada."</p>
+            </div>
+            <div class="decisoes">
+                <div class="decisao" onclick="proximaCena(0)">
+                    <div class="decisao-num">1</div>
+                    <div class="decisao-texto">Iniciar uma nova aventura</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let inventario = [];
+        let cenaAtual = 0;
+        
+        function proximaCena(idCena) {
+            document.getElementById(`cena-${cenaAtual}`).classList.remove('ativa');
+            // Se for uma cena final especial
+            if (idCena === 'final') {
+                document.getElementById('cena-final').classList.add('ativa');
+                cenaAtual = 'final';
+            } else {
+                document.getElementById(`cena-${idCena}`).classList.add('ativa');
+                cenaAtual = idCena;
+            }
+            atualizarInventario();
+        }
+        
+        function adicionarItem(item) {
+            if (!inventario.includes(item)) {
+                inventario.push(item);
+            }
+        }
+        
+        function atualizarInventario() {
+            const divItens = document.getElementById('itens-inventario');
+            if (divItens) {
+                divItens.innerHTML = '';
+                inventario.forEach(item => {
+                    const elementoItem = document.createElement('div');
+                    elementoItem.className = 'item';
+                    elementoItem.textContent = item;
+                    divItens.appendChild(elementoItem);
+                });
+                
+                if (inventario.length === 0) {
+                    divItens.innerHTML = '<div class="item">Vazio</div>';
+                }
+            }
+        }
+        
+        // Inicializar inventário
+        atualizarInventario();
+    </script>
+</body>
+</html>
